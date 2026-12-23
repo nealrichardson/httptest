@@ -106,15 +106,15 @@ public({
       ),
       "Accept: image/jpeg"
     ))
-    expect_failure(expect_warning(
-      expect_header(
+    expect_warning(
+      expect_failure(expect_header(
         GET(
           "http://httpbin.org/get",
           config = add_headers(Accept = "image/png")
         ),
         "Accept: image/jpeg"
-      ),
+      )),
       "Accept: image/png"
-    ))
+    )
   })
 })
